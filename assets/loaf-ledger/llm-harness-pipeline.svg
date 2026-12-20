@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">小期回答的五段链路</title>
+  <desc id="desc">确认句走本地快通道。货架数字由代码先算。静态系统说明与动态货架分开。失败时降级并单次关掉思考。正文再交给排版引擎。</desc>
+  <rect width="960" height="620" fill="#F6F1E7"/>
+  <text x="40" y="48" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="26" font-weight="700">小期：先定流程，再叫模型</text>
+  <text x="40" y="78" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">能在本地答完的不问模型。要问的，数字先由代码算好。</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <rect x="40" y="108" width="880" height="84" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+    <circle cx="78" cy="150" r="16" fill="#7A4223"/>
+    <text x="78" y="156" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">1</text>
+    <text x="112" y="142" fill="#2B2118" font-size="18" font-weight="700">纯确认，0 毫秒</text>
+    <text x="112" y="170" fill="#2B2118" font-size="15">整句「好」「收到」「谢谢」本地短回复。多一个词仍交给模型。ChatQuickReply.kt</text>
+
+    <rect x="40" y="206" width="880" height="84" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+    <circle cx="78" cy="248" r="16" fill="#7A4223"/>
+    <text x="78" y="254" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">2</text>
+    <text x="112" y="240" fill="#2B2118" font-size="18" font-weight="700">代码预计算，和在架页同源</text>
+    <text x="112" y="268" fill="#2B2118" font-size="15">种数、批数、大类、今天到期、明天要下架。ShelfDigest.kt 调用 ShelfKinds。</text>
+
+    <rect x="40" y="304" width="880" height="84" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+    <circle cx="78" cy="346" r="16" fill="#7A4223"/>
+    <text x="78" y="352" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">3</text>
+    <text x="112" y="338" fill="#2B2118" font-size="18" font-weight="700">静态 system，动态 XML user</text>
+    <text x="112" y="366" fill="#2B2118" font-size="15">角色和排版规则不变，方便前缀缓存。货架、历史、问题分节。ShelfPrompt / ArkTalkBody。</text>
+
+    <rect x="40" y="402" width="880" height="84" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+    <circle cx="78" cy="444" r="16" fill="#7A4223"/>
+    <text x="78" y="450" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">4</text>
+    <text x="112" y="436" fill="#2B2118" font-size="18" font-weight="700">四级降级，思考烧空只重试一次</text>
+    <text x="112" y="464" fill="#2B2118" font-size="15">先看 finish_reason。正文空了就关掉思考再问这一次，不永久拉黑模型。半截动作不执行。</text>
+
+    <rect x="40" y="500" width="880" height="84" rx="16" fill="#FFF0DC" stroke="#7A4223" stroke-width="1.5"/>
+    <circle cx="78" cy="542" r="16" fill="#7A4223"/>
+    <text x="78" y="548" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">5</text>
+    <text x="112" y="534" fill="#2B2118" font-size="18" font-weight="700">排版引擎，不靠死模板</text>
+    <text x="112" y="562" fill="#2B2118" font-size="15">粗体、标题、有序和无序列表、提示条、分隔线。ReplyFormat.kt，画出在 ReplyText.kt。</text>
+  </g>
+</svg>
