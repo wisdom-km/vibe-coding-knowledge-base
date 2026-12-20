@@ -4,4 +4,6 @@
 
 可以写：上下文怎么喂、规则文件怎么写才不会和地图打架、它常幻觉成什么样、和别的工具怎么搭。
 
-现在几乎是空的。有了真实笔记再往里放。
+已经记下的：
+
+- [android-compose-rom.md](android-compose-rom.md) — Jetpack Compose 在小米 HyperOS、OPPO ColorOS 上的插入区、键盘滚底、抽屉、中文粗体和锁屏强提醒
