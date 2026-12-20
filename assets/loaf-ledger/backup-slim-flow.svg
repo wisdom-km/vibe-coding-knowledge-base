@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">.loaf 一键换机</title>
+  <desc id="desc">导出时检查点数据库，只打包被引用的照片，大图只在包内压缩。旁路 JSON 一起走。恢复前留快照，加锁，并把照片路径改到这台手机。</desc>
+  <rect width="960" height="640" fill="#F6F1E7"/>
+  <text x="40" y="48" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="26" font-weight="700">.loaf：一份文件换到下一台手机</text>
+  <text x="40" y="78" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">后缀只是名字。认不认这份账，看文件头，不看扩展名。</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <rect x="40" y="108" width="424" height="392" rx="18" fill="#FFFFFF" stroke="#E4D8C8"/>
+    <text x="64" y="148" fill="#7A4223" font-size="18" font-weight="700">打包</text>
+    <text x="64" y="186" fill="#2B2118" font-size="16">1. checkpoint，WAL 收进主库</text>
+    <text x="64" y="222" fill="#2B2118" font-size="16">2. 只打仍被引用的照片</text>
+    <text x="64" y="258" fill="#2B2118" font-size="16">3. 大于 512 KB 只压包内那份</text>
+    <text x="64" y="290" fill="#2B2118" font-size="16">    长边 1600，质量 82</text>
+    <text x="64" y="322" fill="#2B2118" font-size="16">    本机原图不动</text>
+    <text x="64" y="366" fill="#2B2118" font-size="16">4. 旁路一起走</text>
+    <text x="64" y="398" fill="#7A4223" font-size="16">    pull-reasons.json</text>
+    <text x="64" y="430" fill="#7A4223" font-size="16">    product-kinds.json</text>
+    <text x="64" y="470" fill="#2B2118" font-size="15">不含聊天，不含密钥</text>
+
+    <rect x="496" y="108" width="424" height="392" rx="18" fill="#FFFFFF" stroke="#E4D8C8"/>
+    <text x="520" y="148" fill="#7A4223" font-size="18" font-weight="700">恢复</text>
+    <text x="520" y="186" fill="#2B2118" font-size="16">1. 看前 4 字节，不信后缀</text>
+    <text x="520" y="222" fill="#2B2118" font-size="16">2. 先留恢复前快照</text>
+    <text x="520" y="258" fill="#2B2118" font-size="16">3. 互斥锁，闹钟不抢库</text>
+    <text x="520" y="294" fill="#2B2118" font-size="16">4. 照片路径改到本机</text>
+    <text x="520" y="338" fill="#2B2118" font-size="16">5. 先预览批次数</text>
+    <text x="520" y="374" fill="#2B2118" font-size="16">    确认之后才换上</text>
+    <text x="520" y="418" fill="#2B2118" font-size="16">6. 失败就换回快照</text>
+    <text x="520" y="454" fill="#2B2118" font-size="15">旧 zip 和本机 db 仍能认</text>
+  </g>
+
+  <rect x="40" y="520" width="880" height="84" rx="16" fill="#FFF0DC" stroke="#7A4223" stroke-width="1.5"/>
+  <text x="64" y="554" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">落点：LedgerFiles.kt、BackupFormat.kt、PhotoPathRebase.kt、ProductKindFile.kt</text>
+  <text x="64" y="582" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">完整两台手机换机演练仍未单独做过。瘦身分享已在 2026-12-20 看过。</text>
+</svg>

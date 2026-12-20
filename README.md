@@ -1,53 +1,94 @@
 # Vibe Coding Knowledge Base
 
-跟 AI 写代码，聊完就忘。这个仓库用来把当时怎么想的写下来。
+跟 AI 一起把软件做上线，聊完就忘。这座库把当时的决定、翻车和换项目还能用的判断留下来。
 
-不是成品备份，也不是教程站。是决策、翻车、以及换个项目还用得上的判断。
+不是成品备份，也不是教程站。两份已经上过真机或装上电脑的记录，加上按痛点分组的短文。
 
-## 想先看真人故事
+> [!IMPORTANT]
+> 先看和你正在做的东西更像的那一篇旗舰，再按下面的痛点挑一篇专题。
+> 数字只写测过的。没单独演练的，文里会直接写「未演练」。
 
-第一份完整记录是 [DirectorDesk](projects/mira_new/)：C++ 做的 3D 导演台，两天 vibe coding 走出可安装的 P0。地图怎么先写、渲染怎么闪过、后来为什么不继续拆模块，都在那个文件夹里。
+## 旗舰实战
 
-第二份是 [留期](projects/loaf-ledger/)：一台手机上的安卓效期账本，从 0.2.33 做到已发布的 v0.2.57。真数据之后为什么不升数据库，内嵌助手为什么从大约 8 秒收到大约 1.3～3 秒，都在那个文件夹里。
+| | [留期](projects/loaf-ledger/README.md) | [DirectorDesk](projects/mira_new/README.md) |
+| --- | --- | --- |
+| 是什么 | 一台手机上的单店效期账本，里面嵌着助手「小期」 | 桌面上的 3D 导演台：写剧本、摆机位、看分镜、导出图 |
+| 技术 | Kotlin、Jetpack Compose。规则在不认识 Android 的核心里 | C++17，CMake + vcpkg，GLFW、ImGui、bgfx |
+| 走到哪 | 已发布 **v0.2.57**。真账还在，数据库没有为了好看再升一版 | 大约 **两天**走出可安装的 P0。后面的讨论留在本文，产品源码没跟着改 |
+| 记住的变化 | 问今天下架，从日志 **7.97 秒**收到 **1.33 秒**。纯确认本地 **0ms** | 先有接缝，再锁住模块数。四个窗口都像主角，是后来要还的债 |
 
-不想顺着项目读，直接看 [lessons](lessons/README.md)。常用的几篇：
+留期在 2026-12-20 的 OPPO 上，月历和助手是这样变的：
 
-- [01 · 聊天为什么靠不住](lessons/01-聊天为什么靠不住.md)
-- [02 · 接缝和空房间](lessons/02-接缝和空房间.md)
-- [03 · 先做完，再谈专业](lessons/03-先做完再谈专业.md)
-- [04 · 别人给的建议往哪放](lessons/04-别人给的建议先放进地图.md)
-- [05 · IA 到底管什么](lessons/05-IA到底管什么.md)
-- [06 · 骨架锁死之后怎么改](lessons/06-骨架锁死之后怎么改.md)
-- [07 · 自动推断必须配手动兜底](lessons/07-自动推断必须配手动兜底.md)
-- [08 · 单一事实源优先于双端对齐](lessons/08-单一事实源优先于双端对齐.md)
-- [09 · 有真实数据后的零迁移演进与迁移包](lessons/09-有真实数据后的零迁移演进与迁移包.md)
-- [10 · 应用内嵌 AI 助手的 Harness 原则](lessons/10-应用内嵌AI助手的Harness原则.md)
-- [11 · 按 100 条规模与真机物理现实设计](lessons/11-按100条规模与真机物理现实设计.md)
+| 月历改前 | 月历改后 | 盘点挤成一行 | 改成逐行清单 |
+| --- | --- | --- | --- |
+| <img src="assets/loaf-ledger/calendar-before.jpg" width="160" alt="改前月历，日期下只有很小的圆点" /> | <img src="assets/loaf-ledger/calendar-after.jpg" width="160" alt="改后月历，浅底色块和胶囊图例" /> | <img src="assets/loaf-ledger/chat-crammed-mid.jpg" width="160" alt="十一种面包挤在同一行，两款巧克力味面包进了零食" /> | <img src="assets/loaf-ledger/chat-structured-after.jpg" width="160" alt="优化后的两天计划：有序步骤和暖杏提示条" /> |
 
-填表用 [建议卡](docs/templates/advice-intake.md) 和 [IA 骨架](docs/templates/ia-skeleton.md)。给 AI 复制的短指令在 [prompts](prompts/README.md)：先读地图、开工防漏、内嵌助手。
+在架首页见 [留期长文](projects/loaf-ledger/README.md)。DirectorDesk 没有配产品截图，过程原档仍在 [mira_new](projects/mira_new/README.md)。
 
-产品仓库：[mira_new](https://github.com/wisdom-km/mira_new)，架构图在 [Pages](https://wisdom-km.github.io/mira_new/)。[留期](https://github.com/wisdom-km/loaf-ledger) 的避坑手册和起手清单在产品仓库里，知识库只记决策。
+## 按问题查
 
-## 里面有什么
+不必从 01 读到 11。对着现在的痛点进。
 
-```
-docs/          怎么记、记什么（哲学、阶段说明、空白表）
-projects/      真实项目，按文件夹归档
-lessons/       抽出来、换项目还能用的判断
-prompts/       真用过的提示词
-tools/         某个工具自己的坑（Android / Compose / 国产 ROM）
-```
+### 一、与 AI 协作不失控
 
-`docs/stages/` 是五个阶段各自该写什么。动手时复制 `docs/templates/stage-log.md` 到自己的项目文件夹就行，不必五个阶段都填满。
+记忆、边界和节奏。故事来自 DirectorDesk。
 
-## 自己记一笔
+| 篇 | 一句痛点 |
+| --- | --- |
+| [01 · 聊天为什么靠不住](lessons/01-聊天为什么靠不住.md) | 对话一关，昨天定的架构就没了 |
+| [02 · 接缝和空房间](lessons/02-接缝和空房间.md) | 文件夹变多，不代表以后加得上、删得掉 |
+| [03 · 先做完，再谈专业](lessons/03-先做完再谈专业.md) | 主路径还没走通，就按别人的模块图重写 |
+| [04 · 别人给的建议先放进地图](lessons/04-别人给的建议先放进地图.md) | 专家说完，下一场谁也不记得答应过什么 |
 
-在 `projects/` 下建一个以项目名命名的文件夹。把当时的约束、选了什么、翻了什么车写进去。过几天回头看，哪一句换个项目还成立，再挪到 `lessons/` 或 `prompts/`。
+### 二、界面与产品闭环
 
-给 AI 当长期记忆用也可以：新开对话时，先让它读相关的 lesson，别把整段聊天记录贴回去。
+信息架构、兜底和真机。05、06 来自导演台，07、11 来自留期。
 
-怎么投稿见 [CONTRIBUTING.md](CONTRIBUTING.md)。真实踩坑比完美成功有用。
+| 篇 | 一句痛点 |
+| --- | --- |
+| [05 · IA 到底管什么](lessons/05-IA到底管什么.md) | 功能都在，打开却说不清现在在干什么 |
+| [06 · 骨架锁死之后怎么改](lessons/06-骨架锁死之后怎么改.md) | 一句「更专业一点」，AI 把每个窗口都做成主角 |
+| [07 · 自动推断必须配手动兜底](lessons/07-自动推断必须配手动兜底.md) | 自动分错了，屏幕上没有地方改这一条 |
+| [11 · 按 100 条规模与真机物理现实设计](lessons/11-按100条规模与真机物理现实设计.md) | 用 3 条样例调的间距，上了真货就刷满屏 |
+
+### 三、真实数据与架构演进
+
+| 篇 | 一句痛点 |
+| --- | --- |
+| [08 · 单一事实源优先于双端对齐](lessons/08-单一事实源优先于双端对齐.md) | 界面一套口径，提示词再讲一套，两边都会漂 |
+| [09 · 有真实数据后的零迁移演进与迁移包](lessons/09-有真实数据后的零迁移演进与迁移包.md) | 升了存储版本，用户装回旧包就打不开 |
+
+### 四、应用内嵌 AI 与平台避坑
+
+| 篇 | 一句痛点 |
+| --- | --- |
+| [10 · 应用内嵌 AI 助手的 Harness 原则](lessons/10-应用内嵌AI助手的Harness原则.md) | 回一声「好」也要等模型想完，正文还可能被想空 |
+| [Android、Compose 与国产 ROM](tools/android-compose-rom.md) | 安全区垫了两次，滚到底把键盘顶掉，半粗在真机上看不见 |
+
+目录说明在 [lessons/README.md](lessons/README.md)。
+
+## 拿来即用的 Prompt
+
+真正用过、能直接复制的短指令在 [prompts](prompts/README.md)。
+
+- 跨很多场对话：先读仓库地图
+- 写第一行代码前：问一遍产品闭环和防漏
+- 给软件加一个对着用户说话的对话框：先评审流程，再接模型
+- 刚咨询完：只改点名的文档，先别重构
+- 改界面：点名槽位，别说「专业一点」
+
+## 怎么用这座库
+
+三分钟就够。先打开上面两篇旗舰里更近的那篇，看开头的结论和对照表。再按痛点打开一篇专题，做完文末三件事。若要动手，复制对应的 Prompt，方括号换成你的项目。
+
+给 AI 当长期记忆时，新开对话只让它读相关 lesson 的路径。不要把整段聊天记录贴回去。
+
+阶段该记什么、空白表，在 [docs](docs/00-philosophy.md)。投稿见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+产品仓库：[留期](https://github.com/wisdom-km/loaf-ledger)，[mira_new](https://github.com/wisdom-km/mira_new)。
+
+导演台那张能缩放的图在 [GitHub Pages](https://wisdom-km.github.io/mira_new/)。
 
 ## License
 
-MIT。欢迎 fork、改成自己的记法。
+MIT。欢迎 fork，改成自己的记法。

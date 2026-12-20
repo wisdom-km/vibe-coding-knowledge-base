@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">留期 Apple 语义色板与中文粗体</title>
+  <desc id="desc">纸色、白卡、主棕，以及已过期、到期、提醒的浅底和主色。下方对比 SemiBold 600 与 Bold 700。</desc>
+  <rect width="960" height="640" fill="#F6F1E7"/>
+  <text x="40" y="48" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="26" font-weight="700">留期 · 语义色板</text>
+  <text x="40" y="78" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">浅底色块 + 同色粗字 + 高饱和圆点。状态先被看见，再被读到。</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <g transform="translate(40,108)">
+      <rect width="136" height="176" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+      <rect x="12" y="12" width="112" height="88" rx="12" fill="#F6F1E7" stroke="#E4D8C8"/>
+      <text x="68" y="128" text-anchor="middle" fill="#2B2118" font-size="16" font-weight="700">纸色</text>
+      <text x="68" y="152" text-anchor="middle" fill="#7A4223" font-size="13">#F6F1E7</text>
+    </g>
+    <g transform="translate(192,108)">
+      <rect width="136" height="176" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+      <rect x="12" y="12" width="112" height="88" rx="12" fill="#FFFFFF" stroke="#E4D8C8"/>
+      <text x="68" y="128" text-anchor="middle" fill="#2B2118" font-size="16" font-weight="700">白卡</text>
+      <text x="68" y="152" text-anchor="middle" fill="#7A4223" font-size="13">#FFFFFF</text>
+    </g>
+    <g transform="translate(344,108)">
+      <rect width="136" height="176" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+      <rect x="12" y="12" width="112" height="88" rx="12" fill="#7A4223"/>
+      <text x="68" y="62" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">主棕</text>
+      <text x="68" y="128" text-anchor="middle" fill="#2B2118" font-size="16" font-weight="700">焦糖</text>
+      <text x="68" y="152" text-anchor="middle" fill="#7A4223" font-size="13">#7A4223</text>
+    </g>
+    <g transform="translate(496,108)">
+      <rect width="136" height="176" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+      <rect x="12" y="12" width="112" height="44" rx="12" fill="#E02D24"/>
+      <rect x="12" y="56" width="112" height="44" rx="12" fill="#FDE8E6"/>
+      <text x="68" y="128" text-anchor="middle" fill="#2B2118" font-size="16" font-weight="700">已过期</text>
+      <text x="68" y="152" text-anchor="middle" fill="#E02D24" font-size="12">#E02D24</text>
+      <text x="68" y="168" text-anchor="middle" fill="#E02D24" font-size="12">#FDE8E6</text>
+    </g>
+    <g transform="translate(648,108)">
+      <rect width="136" height="176" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+      <rect x="12" y="12" width="112" height="44" rx="12" fill="#E56200"/>
+      <rect x="12" y="56" width="112" height="44" rx="12" fill="#FFF0DC"/>
+      <text x="68" y="128" text-anchor="middle" fill="#2B2118" font-size="16" font-weight="700">到期</text>
+      <text x="68" y="152" text-anchor="middle" fill="#E56200" font-size="12">#E56200</text>
+      <text x="68" y="168" text-anchor="middle" fill="#E56200" font-size="12">#FFF0DC</text>
+    </g>
+    <g transform="translate(800,108)">
+      <rect width="136" height="176" rx="16" fill="#FFFFFF" stroke="#E4D8C8"/>
+      <rect x="12" y="12" width="112" height="44" rx="12" fill="#1677FF"/>
+      <rect x="12" y="56" width="112" height="44" rx="12" fill="#E8F2FF"/>
+      <text x="68" y="128" text-anchor="middle" fill="#2B2118" font-size="16" font-weight="700">提醒</text>
+      <text x="68" y="152" text-anchor="middle" fill="#1677FF" font-size="12">#1677FF</text>
+      <text x="68" y="168" text-anchor="middle" fill="#1677FF" font-size="12">#E8F2FF</text>
+    </g>
+  </g>
+
+  <rect x="40" y="312" width="880" height="288" rx="20" fill="#FFFFFF" stroke="#E4D8C8"/>
+  <text x="64" y="352" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="18" font-weight="700">中文加粗：SemiBold 不够，要用 Bold</text>
+
+  <rect x="64" y="376" width="404" height="192" rx="16" fill="#F6F1E7"/>
+  <text x="84" y="412" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">FontWeight.SemiBold（600）</text>
+  <text x="84" y="468" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="22" font-weight="600">烘焙面包（2种 · 8个）</text>
+  <text x="84" y="520" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">ColorOS 上几乎看不出加粗。</text>
+  <text x="84" y="544" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">不要用它当强调。</text>
+
+  <rect x="492" y="376" width="404" height="192" rx="16" fill="#FFF0DC" stroke="#7A4223" stroke-width="1.5"/>
+  <text x="512" y="412" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">FontWeight.Bold（700）</text>
+  <text x="512" y="468" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="22" font-weight="700">烘焙面包（2种 · 8个）</text>
+  <text x="512" y="520" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">标题、序号、圆点用这一档。</text>
+  <text x="512" y="544" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">落点：ReplyText.kt</text>
+</svg>

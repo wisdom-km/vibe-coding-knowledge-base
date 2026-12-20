@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">键盘动画与可视高度的时序竞态</title>
+  <desc id="desc">发送后键盘收起、底栏出现，列表若按旧高度滚动，新气泡会停在输入框后面。根治是同时看输入法高度和可视高度，并用手指拖拽状态挡住程序滚底。</desc>
+  <rect width="960" height="560" fill="#F6F1E7"/>
+  <text x="40" y="46" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="26" font-weight="700">发送之后，高度还在变</text>
+  <text x="40" y="76" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">键盘动画和底栏显隐会重测 viewportHeight。只滚一次会滚在旧高度上。</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <rect x="40" y="108" width="270" height="210" rx="18" fill="#FFFFFF" stroke="#E4D8C8"/>
+    <text x="60" y="144" fill="#7A4223" font-size="14" font-weight="700">1 · 按下发送</text>
+    <text x="60" y="180" fill="#2B2118" font-size="16">键盘开始收起。</text>
+    <text x="60" y="208" fill="#2B2118" font-size="16">imeBottom 每一帧都在变。</text>
+    <text x="60" y="236" fill="#2B2118" font-size="16">新气泡已经插入列表。</text>
+    <text x="60" y="280" fill="#7A4223" font-size="14">此时列表高度还是旧的。</text>
+
+    <rect x="345" y="108" width="270" height="210" rx="18" fill="#FFFFFF" stroke="#E4D8C8"/>
+    <text x="365" y="144" fill="#E56200" font-size="14" font-weight="700">2 · 底栏回来</text>
+    <text x="365" y="180" fill="#2B2118" font-size="16">Scaffold 把底栏重新显示。</text>
+    <text x="365" y="208" fill="#2B2118" font-size="16">viewportHeight 再量一次。</text>
+    <text x="365" y="236" fill="#2B2118" font-size="16">两次测量之间有空档。</text>
+    <text x="365" y="280" fill="#E56200" font-size="14">只听消息条数，会错过这次。</text>
+
+    <rect x="650" y="108" width="270" height="210" rx="18" fill="#FDE8E6" stroke="#E02D24"/>
+    <text x="670" y="144" fill="#E02D24" font-size="14" font-weight="700">3 · 滚早了</text>
+    <text x="670" y="180" fill="#2B2118" font-size="16">按旧高度滚到底。</text>
+    <text x="670" y="208" fill="#2B2118" font-size="16">动画结束后气泡偏下。</text>
+    <text x="670" y="236" fill="#2B2118" font-size="16">「思考中…」停在输入框后。</text>
+    <text x="670" y="280" fill="#E02D24" font-size="14">大约要再等一秒才看见。</text>
+  </g>
+
+  <rect x="40" y="344" width="880" height="176" rx="18" fill="#FFFFFF" stroke="#7A4223" stroke-width="1.5"/>
+  <text x="64" y="384" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700">根治链路</text>
+  <text x="64" y="422" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16">imeBottom  +  derivedStateOf(viewportHeight)  +  collectIsDraggedAsState  +  末尾锚点</text>
+  <text x="64" y="456" fill="#2B2118" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15">高度一变就再滚到锚点。手指正在拖历史时不滚，程序滚底也不收键盘。</text>
+  <text x="64" y="488" fill="#7A4223" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14">落点：AssistantScreen.kt、MainActivity.kt</text>
+</svg>
