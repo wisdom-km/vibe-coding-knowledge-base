@@ -25,6 +25,24 @@
 
 在架首页见 [留期长文](projects/loaf-ledger/README.md)。DirectorDesk 没有配产品截图，过程原档仍在 [mira_new](projects/mira_new/README.md)。
 
+## 配套桌面工具：Vibe Coding UI 词典
+
+改界面时最常卡住的一步不是写代码，而是**叫不出控件名字**。这座库附带一个零依赖的独立桌面工具 **[Vibe Coding UI 词典](tools/ui-glossary/README.md)**，把 163 个跨端 UI 专业名词、真实软件解剖和截图标注 AI 识图打包在一起（[下载 Release v1.1.0](https://github.com/wisdom-km/vibe-coding-knowledge-base/releases/tag/ui-glossary-v1.1.0)）。
+
+| 能力 | 说明 |
+| --- | --- |
+| 跨端平台 | **Windows**（`Vibe Coding UI 词典.vbs` + 桌面快捷方式）与 **macOS**（`Vibe Coding UI 词典.command` + 一键生成 `.app` 桌面应用） |
+| 词典与案例 | **163 词**（61 精简高频 / 163 百科全书）、9 大分类、**654 条**真实软件案例、**30 类**主流软件解剖、**30 个**活组件 + **72 组** Do/Don't |
+| 截图标注识图 | 红箭头 / 红框 / ①②③ 标点、自动适应窗口、4 档思考深度、SSE 流式 Markdown 与可放大编辑的微调 Prompt；OpenAI / Anthropic 兼容协议本机持久化 |
+| 离线阅读 | 内置 Obsidian 风阅读器（`reader.html`），无 Node.js 时也能直接离线打开 `v2.html` 查阅 |
+
+| 名词词典与全屏定位 SVG | 屏幕骨架交互图与软件解剖 | 截图标注 + 多模态 AI 识图 |
+| --- | --- | --- |
+| <img src="assets/ui-glossary/workbench-dict.png" width="280" alt="Vibe Coding UI 词典主界面" /> | <img src="assets/ui-glossary/workbench-anatomy.png" width="280" alt="屏幕骨架交互图与软件解剖" /> | <img src="assets/ui-glossary/workbench-ai-studio.png" width="280" alt="截图标注与多模态 AI 识图工作台" /> |
+
+> [!NOTE]
+> Windows 桌面启动、本机持久化与 AI 识图已在真机完成实测；macOS 启动脚本与 `.app` 打包脚本已通过静态校验，**未在真机 macOS 上演练**。
+
 ## 按问题查
 
 不必从 01 读到 11。对着现在的痛点进。
