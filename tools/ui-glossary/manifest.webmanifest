@@ -1,0 +1,23 @@
+{
+  "name": "Vibe Coding UI 词典",
+  "short_name": "UI 词典",
+  "description": "Android Material 3 / Apple HIG / Web / Desktop 专业名词可视化手册 + 截图标注多模态识图",
+  "start_url": "/v2.html",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0F6A5F",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

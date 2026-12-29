@@ -64,6 +64,7 @@
 | --- | --- |
 | [10 · 应用内嵌 AI 助手的 Harness 原则](lessons/10-应用内嵌AI助手的Harness原则.md) | 回一声「好」也要等模型想完，正文还可能被想空 |
 | [Android、Compose 与国产 ROM](tools/android-compose-rom.md) | 安全区垫了两次，滚到底把键盘顶掉，半粗在真机上看不见 |
+| [Vibe Coding UI 词典](tools/ui-glossary/README.md) | 163 词跨端工作台 + 截图标注 AI 识图，界面控件叫不出名字时一查/一圈就出微调 Prompt |
 
 目录说明在 [lessons/README.md](lessons/README.md)。
 

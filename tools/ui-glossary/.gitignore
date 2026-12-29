@@ -1,0 +1,5 @@
+# 本地私有配置与运行日志，绝不提交到 Git
+.env.local
+.local-config.json
+*.log
+.app-profile/
