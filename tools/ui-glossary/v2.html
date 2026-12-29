@@ -559,7 +559,7 @@
 <main class="container">
   <noscript>
     <div style="margin:0 0 14px;padding:12px 14px;border-radius:10px;border:1px solid #C87918;background:#FFF7E8;color:#6A3D06;font-size:13px;">
-      当前预览器已禁用 JavaScript。请双击在 Chrome / Edge 中打开 <code>v2.html</code>，或双击 <code>Vibe Coding UI 词典.vbs</code> 启动独立桌面应用。
+      当前预览器已禁用 JavaScript。请双击在 Chrome / Edge 中打开 <code>v2.html</code>，或双击 <code>Vibe Coding UI 词典.vbs</code>（Windows）/ <code>Vibe Coding UI 词典.command</code>（macOS）启动独立桌面应用。
     </div>
   </noscript>
 
@@ -761,11 +761,11 @@
           <div class="drop-icon" aria-hidden="true">
             <svg class="ico" viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5L5 19"/></svg>
           </div>
-          <strong>点击上传、拖入或按 Ctrl+V 粘贴截图</strong>
+          <strong>点击上传、拖入或按 Ctrl/⌘+V 粘贴截图</strong>
           <div style="font-size:12px;color:var(--ink-soft);">载入后可直接画红箭头 / 红框 / ①②③ 编号指明位置</div>
           <div class="drop-tags">
             <span>支持 PNG / JPG / WebP</span>
-            <span>Ctrl+V 直接粘贴</span>
+            <span>Ctrl/⌘+V 直接粘贴</span>
           </div>
         </div>
         <div class="ann-wrap" id="annHost" hidden></div>
@@ -9810,7 +9810,7 @@ window.UI_GLOSSARY_ANNOTATOR = (() => {
       $("#aiResultWrap").hidden = true;
       $("#aiErr").textContent = state.proxyOnline
         ? `调用失败：${err.message}`
-        : `直连失败（${err.message}）。请双击「Vibe Coding UI 词典.vbs」通过本机代理使用。`;
+        : `直连失败（${err.message}）。请双击「Vibe Coding UI 词典.vbs」（Windows）或「Vibe Coding UI 词典.command」（macOS）通过本机代理使用。`;
       $("#aiErr").hidden = false;
     } finally {
       clearInterval(timer);
@@ -9835,11 +9835,24 @@ window.UI_GLOSSARY_ANNOTATOR = (() => {
   detectProxy();
   saveFavs();
   saveCart();
+  const initParams = new URLSearchParams(location.search);
+  const initPlat = initParams.get("platform");
+  if (["mobile", "web", "desktop"].includes(initPlat)) {
+    state.platform = initPlat;
+    syncPlatformBtns();
+  }
   renderSubViews();
   renderPositions();
   renderCategories();
   renderTerms();
   updateBuilder();
+  const initTab = initParams.get("tab");
+  if (["dict", "anatomy", "tools"].includes(initTab)) switchWs(initTab);
+  const initTerm = initParams.get("term");
+  if (initTerm) openDetail(initTerm);
+  const initOpen = initParams.get("open");
+  if (initOpen === "ai") openAi();
+  else if (initOpen === "cart") openCart();
 })();
 </script>
 </body>
