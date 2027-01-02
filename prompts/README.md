@@ -20,3 +20,19 @@
 | [chat-harness-spec.md](ai-harness/chat-harness-spec.md) | 给产品加一个对着用户说话的对话框。先评审流程，再实现 |
 
 还可以按场景往 `debugging/`、`refactor/` 这些目录里加。
+
+## 从流记实测任务提炼
+
+以下是去掉业务名的改写，先填入方括号里的范围。实测案例见[项目记录](../projects/flowbook/README.md)。
+
+- [让助手调用业务功能](ai-harness/semantic-tool-architecture.md)
+- [真实模型盲测](ai-harness/real-model-blind-test.md)
+- [连续操作复核](ai-harness/multi-turn-action-review.md)
+- [定位超时](ai-harness/ai-timeout-investigation.md)
+- [账务一致性](data-safety/financial-integrity-review.md)
+- [恢复演练](data-safety/backup-recovery-drill.md)
+- [空间隔离](data-safety/test-space-isolation.md)
+- [设备流程验收](mobile/complete-device-acceptance.md)
+- [动态界面走查](mobile/responsive-ui-audit.md)
+- [冻结候选复审](release/freeze-and-review.md)
+- [核验发布产物](release/github-release-verification.md)
